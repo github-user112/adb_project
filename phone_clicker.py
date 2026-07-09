@@ -414,15 +414,16 @@ def main():
         now = datetime.now()
         start_time_obj = now.replace(hour=start_hour, minute=start_minute, second=start_second, microsecond=0)
         
-        if start_time_obj <= now:
-            print("开始时间必须晚于当前时间")
-            return
-        
         if end_time:
             end_time_obj = now.replace(hour=end_hour, minute=end_minute, second=end_second, microsecond=0)
             if end_time_obj <= start_time_obj:
                 print("结束时间必须晚于开始时间")
                 return
+        
+        # 开始时间已过则立即执行
+        if start_time_obj <= now:
+            print(f"开始时间 {start_time} 已过，立即开始执行")
+            is_immediate_start = True
     
     # 检查至少有一个结束条件（特殊情况：click_count=-1表示一直点击）
     if click_count is None and end_time is None and click_count != -1:
